@@ -5,6 +5,7 @@ import prisma from "./utils/prismaClient.js";
 const PORT = parseInt(process.env["PORT"] ?? "3000", 10);
 
 async function bootstrap(): Promise<void> {
+  // Verify database connectivity before accepting traffic
   try {
     await prisma.$connect();
     console.log("[Database] Connected successfully");
